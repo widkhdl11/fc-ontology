@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "compilerOptions": {
+    "lib": ["ESNext"],
+    "target": "ESNext",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "types": ["node"],
+
+    // Node runs the TypeScript directly, so tsc is only a type-checker and
+    // must never emit JavaScript.
+    "noEmit": true,
+
+    // Node *strips* types but does not transform. Forbid syntax it cannot
+    // erase (enums, namespaces, parameter properties) and require type-only
+    // imports to be marked, so what tsc accepts is exactly what Node can run.
+    "erasableSyntaxOnly": true,
+    "verbatimModuleSyntax": true,
+    "isolatedModules": true,
+
+    // Node resolves the real file on disk, so relative imports keep their
+    // ".ts" extension.
+    "allowImportingTsExtensions": true,
+
+    "resolveJsonModule": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noFallthroughCasesInSwitch": true,
+    "noImplicitOverride": true
+  }
+}
